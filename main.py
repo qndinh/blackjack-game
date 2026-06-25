@@ -30,13 +30,9 @@ class Hand:
 
     def add_card(self, card):
         self.cards.append(card)
-
-    def total(self):
-        self.total = sum(card.value for card, _ in self.cards)
-        aces = sum(1 for card in self.cards if card.rank == "A")
-        while self.total > 21 and aces:
+        self.total += card.value
+        if self.total > 21 and card.rank == "A":
             self.total -= 10
-            aces -= 1
         return self.total
     
     def format_hand(self, hide_second):
@@ -61,9 +57,9 @@ def show_table(dealer: Hand, player: Hand, hide_dealer: bool = True):
     if hide_dealer:
         print(f"  Dealer: {dealer.format_hand(hide_second=True)}")
     else:
-        print(f"  Dealer: {dealer.format_hand(hide_second=False)}  (total: {dealer.total()})")
+        print(f"  Dealer: {dealer.format_hand(hide_second=False)}  (total: {dealer.total})")
     print()
-    print(f"  You:    {player.format_hand(hide_second=False)}  (total: {player.total()})")
+    print(f"  You:    {player.format_hand(hide_second=False)}  (total: {player.total})")
     divider()
 
 
