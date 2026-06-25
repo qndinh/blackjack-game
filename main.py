@@ -24,7 +24,7 @@ class Card:
         return f"[{self.rank}{self.suit}]"
 
 class Hand:
-    def __init(self):
+    def __init(self, total, cards):
         self.total = 0
         self.cards = []
 
